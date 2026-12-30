@@ -1,4 +1,3 @@
-// ─── Assets: service images ───────────────────────────────────────────────────
 import blanqueamiento1 from '../assets/services/blanqueamiento1.webp'
 import blanqueamiento2 from '../assets/services/blanqueamiento2.webp'
 import blanqueamiento3 from '../assets/services/blanqueamiento3.webp'
@@ -11,41 +10,32 @@ import protesis1 from '../assets/services/protesis1.webp'
 import protesis2 from '../assets/services/protesis2.webp'
 import protesis3 from '../assets/services/protesis3.webp'
 
-// ─── Assets: home grid icons ──────────────────────────────────────────────────
 import bracketsIcon from '../assets/icons/brackets.svg'
 import smileIcon from '../assets/icons/smile.svg'
 import starIcon from '../assets/icons/star.svg'
 import toothIcon from '../assets/icons/tooth.svg'
 import valuationIcon from '../assets/icons/valuation.svg'
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 export type BgVariant = 'white' | 'green'
 
-/**
- * size controls the home-grid layout:
- *   'sm'       → short card (left/right column)
- *   'lg'       → tall card (left/right column)
- *   'featured' → central gold card (always Diseño de sonrisa)
- */
 export interface ServiceData {
   id: string
   title: string
   subtitle: string
-  /** Short text shown in the home service cards. */
+
   summary: string
-  /** Full text shown in the /servicios detail page. */
+
   description: string
   images: string[]
   bg: BgVariant
   highlights: { label: string; detail: string }[]
-  /** SVG icon used in home grid cards. */
+
   icon: string
-  /** Hash-link to the detail section, e.g. "/servicios#protesis". */
+
   href: string
   size: 'sm' | 'lg' | 'featured'
 }
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
 export const SERVICES: ServiceData[] = [
   {
     id: 'protesis',

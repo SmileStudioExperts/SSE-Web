@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { prefersReducedMotion } from '../lib/motion'
 
 interface Options {
   stagger?: number
@@ -13,6 +14,8 @@ export function useScrollReveal(options: Options = {}) {
   const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
+    if (prefersReducedMotion()) return
+
     const ctx = gsap.context(() => {
       const base = {
         duration: options.duration ?? 0.9,
@@ -37,8 +40,6 @@ export function useScrollReveal(options: Options = {}) {
       const lines = ref.current?.querySelectorAll('[data-gsap="line"]')
       const scales = ref.current?.querySelectorAll('[data-gsap="scale"]')
 
-      // fromTo en vez de to: fuerza el estado inicial en cada montaje,
-      // ignorando lo que quedó en el DOM de la sesión anterior
       if (fadeUps?.length)
         gsap.fromTo(fadeUps, from, { opacity: 1, y: 0, ...base })
       if (fadeIns?.length)
@@ -67,7 +68,6 @@ export function useScrollReveal(options: Options = {}) {
         )
     }, ref)
 
-    // Refrescar ScrollTrigger después de montar para recalcular posiciones
     ScrollTrigger.refresh()
 
     return () => ctx.revert()
