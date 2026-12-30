@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300..900&family=Tenor+Sans&display=swap');
 @import 'tailwindcss';
 
 @theme {
@@ -19,6 +18,11 @@
   --color-whatsapp-hover: #1fc45e;
   --color-shadow-green: rgba(30, 70, 32, 0.35);
 
+  --color-gold-rgb: 183, 147, 63;
+  --color-gold-light-rgb: 201, 170, 101;
+  --color-gold-team-rgb: 212, 175, 55;
+  --color-green-rgb: 78, 88, 57;
+
   --font-display: 'Tenor Sans', system-ui, sans-serif;
   --font-sans: 'Darker Grotesque', sans-serif;
 }
@@ -28,6 +32,7 @@
 *::after {
   box-sizing: border-box;
 }
+
 html {
   scroll-behavior: auto;
 }
@@ -46,232 +51,53 @@ body {
   max-width: 100%;
 }
 
-/* Estados iniciales GSAP */
 [data-gsap='fade-up'] {
   opacity: 0;
   transform: translateY(48px);
 }
+
 [data-gsap='fade-in'] {
   opacity: 0;
 }
+
 [data-gsap='fade-left'] {
   opacity: 0;
   transform: translateX(-40px);
 }
+
 [data-gsap='fade-right'] {
   opacity: 0;
   transform: translateX(40px);
 }
+
 [data-gsap='line'] {
   transform: scaleX(0);
   transform-origin: left center;
 }
+
 [data-gsap='scale'] {
   opacity: 0;
   transform: scale(0.85);
 }
 
-@keyframes pulse-subtle {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(var(--color-gold-rgb, 180, 140, 60), 0.4);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  50% {
-    box-shadow: 0 0 0 10px rgba(var(--color-gold-rgb, 180, 140, 60), 0);
-  }
-}
 
-.animate-pulse-subtle {
-  animation: pulse-subtle 2.8s ease-in-out infinite;
+  [data-gsap] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @layer base {
   p {
     font-size: clamp(1.05rem, 1.25vw, 1.3rem);
   }
-}
-
-/* ─── Variables RGB para uso en rgba() ────────────────────────────────────── */
-:root {
-  --color-gold-rgb: 183, 147, 63; /* #b7933f */
-  --color-gold-light-rgb: 201, 170, 101; /* #c9aa65 */
-  --color-green-rgb: 78, 88, 57; /* #4e5839 */
-  --color-gold-team-rgb: 212, 175, 55; /* #d4af37 */
-  --color-gold-pale-rgb: 220, 196, 138; /* #dcc48a */
-  --color-green-dark-rgb: 58, 66, 41; /* #3a4229 */
-}
-
-/* ─── Services — diente flotante ─────────────────────────────────────────── */
-@keyframes floatTooth {
-  0%,
-  100% {
-    transform: translateX(-50%) translateY(0px);
-  }
-  50% {
-    transform: translateX(-50%) translateY(-14px);
-  }
-}
-.tooth-float {
-  animation: floatTooth 4s ease-in-out infinite;
-}
-
-/* ─── Services — pulso dorado en iconos ──────────────────────────────────── */
-@keyframes pulseGold {
-  0% {
-    box-shadow: 0 0 0 0 rgba(var(--color-gold-rgb), 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 16px rgba(var(--color-gold-rgb), 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(var(--color-gold-rgb), 0);
-  }
-}
-.icon-pulse-gold {
-  animation: pulseGold 2.2s ease-out infinite;
-}
-
-/* ─── Services — pulso verde en icono destacado ──────────────────────────── */
-@keyframes pulseGreen {
-  0% {
-    box-shadow: 0 0 0 0 rgba(var(--color-green-rgb), 0.45);
-  }
-  70% {
-    box-shadow: 0 0 0 16px rgba(var(--color-green-rgb), 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(var(--color-green-rgb), 0);
-  }
-}
-.icon-pulse-green {
-  animation: pulseGreen 2.2s ease-out infinite;
-}
-
-/* ─── Shimmer en botones (Services + Promotions) ─────────────────────────── */
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-.btn-shimmer:hover .shimmer-inner {
-  animation: shimmer 0.7s ease forwards;
-}
-
-/* ─── Services — cards clickables ────────────────────────────────────────── */
-.service-card-clickable {
-  cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.service-card-clickable:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-}
-.service-card-clickable:active {
-  transform: scale(0.98);
-}
-
-/* ─── Sombras reutilizables ──────────────────────────────────────────────── */
-.shadow-card {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-}
-.shadow-card-sm {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-}
-.shadow-card-lg {
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
-}
-.shadow-card-hover {
-  box-shadow: 0 20px 40px rgba(var(--color-gold-team-rgb), 0.18);
-}
-.shadow-btn-green {
-  box-shadow: 0 8px 30px rgba(var(--color-green-rgb), 0.35);
-}
-.shadow-btn-green-hover {
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-}
-
-/* ─── Overlay modal ──────────────────────────────────────────────────────── */
-.modal-overlay {
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-  will-change: opacity;
-}
-.modal-card {
-  background: var(--color-green);
-  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(var(--color-gold-light-rgb), 0.15);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  will-change: opacity, transform;
-}
-
-/* ─── WhatsApp button ────────────────────────────────────────────────────── */
-.btn-whatsapp {
-  background: var(--color-whatsapp);
-  color: white;
-  transition: background 0.3s, transform 0.3s;
-}
-.btn-whatsapp:hover {
-  background: var(--color-whatsapp-hover);
-  transform: scale(1.05);
-}
-
-/* ─── Imagen drop-shadow ─────────────────────────────────────────────────── */
-.img-shadow {
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15));
-}
-
-/* ─── Team card backgrounds ──────────────────────────────────────────────── */
-.team-card-bg {
-  background:
-    radial-gradient(ellipse at 50% 100%, rgba(var(--color-gold-team-rgb), 0.5) 0%, transparent 55%),
-    radial-gradient(ellipse at 90% 5%, rgba(var(--color-gold-team-rgb), 0.25) 0%, transparent 45%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%);
-}
-.team-dot-pattern {
-  background-image: radial-gradient(circle, rgba(var(--color-gold-team-rgb), 0.7) 1.5px, transparent 1.5px);
-  background-size: 8px 8px;
-  opacity: 0.5;
-}
-.team-divider-line {
-  height: 2px;
-  background: linear-gradient(to right, transparent, rgba(var(--color-gold-team-rgb), 0.6) 40%, rgba(var(--color-gold-team-rgb), 0.6) 60%, transparent);
-}
-
-/* ─── Promotions — marquee scrolling ─────────────────────────────────────── */
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 18s linear infinite;
-}
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-
-/* ─── Promotions — promo card hover ──────────────────────────────────────── */
-.promo-card {
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.promo-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
 }

@@ -1,3 +1,4 @@
+@layer components {
 .display-title {
   font-family: var(--font-display);
   font-size: clamp(2.8rem, 6vw, 5rem);
@@ -32,7 +33,6 @@
   letter-spacing: 0.04em;
 }
 
-/* ─── Glass card backgrounds ─────────────────────────────────────────────── */
 .glass-card {
   background: rgba(255, 255, 255, 0.05);
 }
@@ -40,7 +40,6 @@
   background: rgba(255, 255, 255, 0.06);
 }
 
-/* ─── Gradient overlays ──────────────────────────────────────────────────── */
 .gradient-fade-bottom {
   background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
 }
@@ -48,7 +47,6 @@
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, var(--color-white) 100%);
 }
 
-/* ─── Carousel ───────────────────────────────────────────────────────────── */
 .carousel-track {
   display: flex;
   height: 100%;
@@ -65,7 +63,6 @@
   display: block;
 }
 
-/* ─── Dot indicators ─────────────────────────────────────────────────────── */
 .dot-indicator {
   width: 7px;
   height: 7px;
@@ -81,4 +78,5 @@
 }
 .dot-indicator:not(.active) {
   background-color: rgba(255, 255, 255, 0.5);
+}
 }
