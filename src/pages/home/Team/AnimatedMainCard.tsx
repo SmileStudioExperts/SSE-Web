@@ -55,7 +55,7 @@ export const AnimatedMainCard = () => {
             <img src={banner1} alt="" className="w-full h-full object-cover opacity-60 object-[center_30%]" />
           </div>
           <div className="relative border border-white/25 rounded-br-2xl border-l-2 border-l-green">
-            <div className="absolute top-8 right-8 flex flex-col items-end max-w-80 gap-16">
+            <div className="absolute top-8 right-8 bottom-10 flex flex-col items-end justify-between gap-8 max-w-80">
               <div>{mainDoctor.phrase && <MainPhrase />}</div>
               <div>
                 <MainIdentity specialty={mainDoctor.specialty} name={mainDoctor.name} />
